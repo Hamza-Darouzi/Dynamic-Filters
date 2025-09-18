@@ -1,0 +1,63 @@
+﻿
+
+namespace GSTASK.Application.Features.Users.Queries.Filter;
+
+public class UsersFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler<UsersFilterRequest, Result>
+{
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
+
+    public async Task<Result> Handle(UsersFilterRequest request, CancellationToken cancellationToken)
+    {
+        try
+        {
+
+            IQueryable<User> query = _unitOfWork.Users.GetAll(true);
+
+            query = await Filter(query,
+                                 request.after,
+                                 request.before,
+                                 request.key,
+                                 cancellationToken);
+
+            var result = await query.OrderByDescending(c=>c.CreatedAt).Select(a => new UsersFilterDTO(
+                a.Id,
+                a.Username,
+                a.Email,
+                a.Age,
+                a.Gender,
+                a.CreatedAt
+            ))
+            .PaginateAsync(request.page, request.size);
+
+
+            return new Result(result, Error.None);
+        }
+        catch (Exception ex)
+        {
+            return new Result(null, new Error("500", ex.Message));
+        }
+    }
+    public async Task<IQueryable<User>> Filter(IQueryable<User> query,
+                                DateTime? after,
+                                DateTime? before,
+                                string? key,
+                                CancellationToken cancellationToken)
+    {
+
+
+        if (before is not null)
+            query = query.Where(p => p.CreatedAt.Date >= after);
+        if (after is not null)
+            query = query.Where(p => p.CreatedAt.Date <= before);
+
+        if (key is not null)
+            query = query.Where(p => (p.Email.ToLower().Contains(key.ToLower()))
+                                     ||
+                                    (p.Username.ToLower().Contains(key.ToLower()))
+                                );
+
+
+        return query;
+    }
+}
+
