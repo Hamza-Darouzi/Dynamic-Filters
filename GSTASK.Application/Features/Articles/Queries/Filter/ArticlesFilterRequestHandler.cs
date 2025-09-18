@@ -24,9 +24,9 @@ public class ArticlesFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHand
 
             var result = await query.Select(a => new ArticlesFilterDTO(
                 a.Id,
-                a.UserId,
+                a.AuthorId,
                 a.Title,
-                a.User.Username,
+                a.Author.Username,
                 a.CreatedAt
             ))
             .PaginateAsync(request.page, request.size);
@@ -70,7 +70,7 @@ public class ArticlesFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHand
                                     (p.Content.ToLower().Contains(key.ToLower()))
                                 );
         if (userId is not null)
-            query = query.Where(p => p.UserId == userId);
+            query = query.Where(p => p.AuthorId == userId);
        
 
         return query;

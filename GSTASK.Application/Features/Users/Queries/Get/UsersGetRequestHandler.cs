@@ -10,7 +10,7 @@ public class UsersGetRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler<Us
     {
         try
         {
-            var user = await _unitOfWork.Users.GetOneAsync(u => u.Id == request.userId)
+            var user = await _unitOfWork.Authors.GetOneAsync(u => u.Id == request.userId)
                                                      .Select(a => new UsersGetDTO(
                                                          a.Id,
                                                          a.Email,

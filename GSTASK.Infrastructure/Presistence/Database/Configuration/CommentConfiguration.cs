@@ -12,7 +12,7 @@ public class CommentConfiguration : IEntityTypeConfiguration<Comment>
         builder.ToTable(nameof(Comment));
         builder.HasIndex(u => new
         {
-            u.UserId
+            u.AuthorId
         });
     }
 }

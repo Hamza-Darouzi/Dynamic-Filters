@@ -10,7 +10,7 @@ public class UsersUpdateRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler
     {
         try
         {
-            var user = await _unitOfWork.Users.GetOneAsync(u => u.Id == request.userId).FirstOrDefaultAsync(cancellationToken);
+            var user = await _unitOfWork.Authors.GetOneAsync(u => u.Id == request.userId).FirstOrDefaultAsync(cancellationToken);
             if (user is null)
                 return new Result(false, Error.NullValue);
 

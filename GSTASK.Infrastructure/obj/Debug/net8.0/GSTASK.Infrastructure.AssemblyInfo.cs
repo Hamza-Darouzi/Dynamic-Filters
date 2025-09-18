@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GSTASK.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7cf226637ca613b9645e591f7a8e816a74742ab8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2e29112500ddc0f71a5bec7927a75e3d88c7567e")]
 [assembly: System.Reflection.AssemblyProductAttribute("GSTASK.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GSTASK.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

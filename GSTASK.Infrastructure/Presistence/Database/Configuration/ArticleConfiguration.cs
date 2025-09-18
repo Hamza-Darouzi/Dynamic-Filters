@@ -13,7 +13,7 @@ public class ArticleConfiguration : IEntityTypeConfiguration<Article>
 
         builder.HasIndex(u => new
         {
-            u.UserId
+            u.AuthorId
         });
     }
 }

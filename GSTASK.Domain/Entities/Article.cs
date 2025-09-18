@@ -5,8 +5,8 @@ namespace GSTASK.Domain.Entities;
 public class Article
 {
     public Guid Id{ get; set; }
-    public virtual User User { get; set; }
-    public Guid UserId{ get; set; }
+    public virtual Author Author { get; set; }
+    public Guid AuthorId { get; set; }
     public string Title { get; set; }
     public string Content { get; set; }
     public DateTime CreatedAt { get; set; }
@@ -21,7 +21,7 @@ public class Article
         Id = Guid.NewGuid();
         Content = content;
         Title = title;
-        UserId = userId;
+        AuthorId = userId;
         CreatedAt = DateTime.UtcNow;
     }
     public Article(Guid id , Guid userId, string title, string content)
@@ -29,7 +29,7 @@ public class Article
         Id = id ;
         Content = content;
         Title = title;
-        UserId = userId;
+        AuthorId = userId;
         CreatedAt = DateTime.UtcNow;
     }
 

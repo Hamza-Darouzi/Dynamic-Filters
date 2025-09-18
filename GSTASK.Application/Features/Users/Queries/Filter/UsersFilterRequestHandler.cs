@@ -11,7 +11,7 @@ public class UsersFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler
         try
         {
 
-            IQueryable<User> query = _unitOfWork.Users.GetAll(true);
+            IQueryable<Author> query = _unitOfWork.Authors.GetAll(true);
 
             query = await Filter(query,
                                  request.after,
@@ -37,7 +37,7 @@ public class UsersFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler
             return new Result(null, new Error("500", ex.Message));
         }
     }
-    public async Task<IQueryable<User>> Filter(IQueryable<User> query,
+    public async Task<IQueryable<Author>> Filter(IQueryable<Author> query,
                                 DateTime? after,
                                 DateTime? before,
                                 string? key,

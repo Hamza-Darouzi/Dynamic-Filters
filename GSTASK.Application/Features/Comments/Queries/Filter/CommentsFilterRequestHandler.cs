@@ -22,8 +22,8 @@ public class CommentsFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHand
                                    .OrderByDescending(c=>c.CreatedAt)
                                    .Select(a => new CommentsFilterDTO(
                                        a.Id,
-                                       a.UserId,
-                                       a.User.Username,
+                                       a.AuthorId,
+                                       a.Author.Username,
                                        a.Content,
                                        a.CreatedAt
                                    ))
@@ -50,7 +50,7 @@ public class CommentsFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHand
         if (after is not null)
             query = query.Where(p => p.CreatedAt.Date <= before);
         if (userId is not null)
-            query = query.Where(p => p.UserId == userId);
+            query = query.Where(p => p.AuthorId == userId);
         if (articleId is not null)
             query = query.Where(p => p.ArticleId == articleId);
 

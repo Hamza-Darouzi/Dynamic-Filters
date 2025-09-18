@@ -3,8 +3,9 @@
 namespace GSTASK.API.Controllers.User;
 
 [Route("api/user/[controller]")]
+[Authorize(nameof(User))]
 [ApiController]
-public class UserController(IMediator mediator) : ControllerBase
+public class AuthorsController(IMediator mediator) : ControllerBase
 {
     private readonly IMediator _mediator = mediator;
 

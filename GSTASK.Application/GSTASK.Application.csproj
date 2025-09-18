@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Folder Include="Features\Auth\DTOs\" />
     <Folder Include="Features\Comments\Queries\Get\" />
   </ItemGroup>
 

@@ -1,13 +1,16 @@
 ﻿
 
 
+
 namespace GSTASK.Infrastructure.Presistence.Database;
 
-public class AppDbContext(DbContextOptions options) : DbContext(options)
+public class AppDbContext(DbContextOptions options) : IdentityDbContext<User, IdentityRole<Guid>, Guid>(options)
 {
-    public DbSet<User> Users { get; set; }
     public DbSet<Article> Article { get; set; }
     public DbSet<Comment> Comment { get; set; }
+    public DbSet<Author> Authors { get; set; }
+    public DbSet<Admin> Admins { get; set; }
+    public DbSet<RefreshToken> RefreshTokens { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "qVpTY1oJDI24jSc8XepMvlgkQzYtyhK1wH6YWQvQ7hQ=",
+  "Source": "GSTASK.API",
+  "BasePath": "_content/GSTASK.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

@@ -3,6 +3,7 @@
 namespace GSTASK.API.Controllers.User;
 
 [Route("api/user/[controller]")]
+[Authorize(nameof(User))]
 [ApiController]
 public class CommentController(IMediator mediator) : ControllerBase
 {

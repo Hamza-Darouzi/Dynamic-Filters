@@ -1,0 +1,13 @@
+C:\Users\darou\Desktop\New folder\gstask\GSTASK.Domain\bin\Debug\net8.0\GSTASK.Domain.deps.json
+C:\Users\darou\Desktop\New folder\gstask\GSTASK.Domain\bin\Debug\net8.0\GSTASK.Domain.dll
+C:\Users\darou\Desktop\New folder\gstask\GSTASK.Domain\bin\Debug\net8.0\GSTASK.Domain.pdb
+C:\Users\darou\Desktop\New folder\gstask\GSTASK.Domain\obj\Debug\net8.0\GSTASK.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\darou\Desktop\New folder\gstask\GSTASK.Domain\obj\Debug\net8.0\GSTASK.Domain.AssemblyInfoInputs.cache
+C:\Users\darou\Desktop\New folder\gstask\GSTASK.Domain\obj\Debug\net8.0\GSTASK.Domain.AssemblyInfo.cs
+C:\Users\darou\Desktop\New folder\gstask\GSTASK.Domain\obj\Debug\net8.0\GSTASK.Domain.csproj.CoreCompileInputs.cache
+C:\Users\darou\Desktop\New folder\gstask\GSTASK.Domain\obj\Debug\net8.0\GSTASK.Domain.sourcelink.json
+C:\Users\darou\Desktop\New folder\gstask\GSTASK.Domain\obj\Debug\net8.0\GSTASK.Domain.dll
+C:\Users\darou\Desktop\New folder\gstask\GSTASK.Domain\obj\Debug\net8.0\refint\GSTASK.Domain.dll
+C:\Users\darou\Desktop\New folder\gstask\GSTASK.Domain\obj\Debug\net8.0\GSTASK.Domain.pdb
+C:\Users\darou\Desktop\New folder\gstask\GSTASK.Domain\obj\Debug\net8.0\ref\GSTASK.Domain.dll
+C:\Users\darou\Desktop\New folder\gstask\GSTASK.Domain\obj\Debug\net8.0\GSTASK.Domain.csproj.AssemblyReference.cache

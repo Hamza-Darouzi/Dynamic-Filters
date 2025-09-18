@@ -18,10 +18,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\Admin\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\GSTASK.Application\GSTASK.Application.csproj" />
     <ProjectReference Include="..\GSTASK.Domain\GSTASK.Domain.csproj" />
     <ProjectReference Include="..\GSTASK.Infrastructure\GSTASK.Infrastructure.csproj" />
