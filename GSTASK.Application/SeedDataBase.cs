@@ -13,10 +13,10 @@ public class SeedDataBase
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
 
         await SeedRoles(context,roleManager);
-        await SeedAuthors(context);
-        await SeedAdmins(context);
-        await SeedArticles(context);
-        await SeedComments(context);
+        //await SeedAuthors(context);
+        //await SeedAdmins(context);
+        //await SeedArticles(context);
+        //await SeedComments(context);
     }
 
   
@@ -30,7 +30,7 @@ public class SeedDataBase
             {
                      new Author (id :new Guid("98e4f969-cd17-4ab4-a04b-b4eba4cde36b"),
                                email:"hamza@gmail.com",
-                               username:"Hamza",
+                               username:"Hamza Darouzi",
                                gender:true,
                                age : 23),
                      new Author (id :new Guid("89e4f969-cd17-4ab4-a04b-b4eba4cde36b"),

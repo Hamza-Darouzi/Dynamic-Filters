@@ -18,8 +18,16 @@ public class AuthController(IMediator mediator) : ControllerBase
             return BadRequest(result);
         return Ok(result);
     }
-   
 
+    [HttpPost("SignUp")]
+
+    public async Task<IActionResult> SignUp([FromBody] UserSignUpRequest request)
+    {
+        var response = await _mediator.Send(request);
+        if (response.error != Error.None)
+            return BadRequest(response);
+        return Created();
+    }
     [HttpPost("ForgetPassword")]
     public async Task<IActionResult> ForgetPassword([FromBody] ForgetPasswordRequest request)
     {

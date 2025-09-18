@@ -3,7 +3,7 @@
 namespace GSTASK.API.Controllers.User;
 
 [Route("api/user/[controller]")]
-[Authorize(nameof(User))]
+[Authorize(nameof(Roles.User))]
 [ApiController]
 public class AuthorsController(IMediator mediator) : ControllerBase
 {
@@ -27,15 +27,7 @@ public class AuthorsController(IMediator mediator) : ControllerBase
         return Ok(response);
     }
 
-    [HttpPost("Create")]
-
-    public async Task<IActionResult> Create([FromBody] UserSignUpRequest request)
-    {
-        var response = await _mediator.Send(request);
-        if (response.error != Error.None)
-            return BadRequest(response);
-        return Created();
-    }
+   
 
     [HttpPut("Update")]
 
