@@ -14,7 +14,7 @@ public class UsersGetRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler<Us
                                                      .Select(a => new UsersGetDTO(
                                                          a.Id,
                                                          a.Email,
-                                                         a.Username,
+                                                         a.UserName,
                                                          a.Age,
                                                          a.Gender,
                                                          a.CreatedAt

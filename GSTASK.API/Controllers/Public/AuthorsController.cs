@@ -3,7 +3,6 @@
 namespace GSTASK.API.Controllers.Public;
 
 [Route("api/public/[controller]")]
-[Authorize(nameof(User))]
 [ApiController]
 [AllowAnonymous]
 public class AuthorsController(IMediator mediator) : ControllerBase

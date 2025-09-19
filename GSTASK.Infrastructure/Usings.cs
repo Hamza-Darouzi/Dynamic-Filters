@@ -24,4 +24,5 @@ global using MimeKit;
 
 global using GSTASK.Infrastructure.Repository.Users;
 global using GSTASK.Infrastructure.Services.JWT;
+global using GSTASK.Domain.Enums;
 global using GSTASK.Infrastructure.Services.Mail;

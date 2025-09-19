@@ -1,11 +1,13 @@
 ﻿
 
 
+
 namespace GSTASK.Application.Features.Articles.Queries.Filter;
 
-public class ArticlesFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler<ArticlesFilterRequest, Result>
+public class ArticlesFilterRequestHandler(IUnitOfWork unitOfWork,IFilteringService filteringService) : IRequestHandler<ArticlesFilterRequest, Result>
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly IFilteringService _filteringService = filteringService;
 
     public async Task<Result> Handle(ArticlesFilterRequest request, CancellationToken cancellationToken)
     {
@@ -13,7 +15,8 @@ public class ArticlesFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHand
         {
 
             IQueryable<Article> query = _unitOfWork.Articles.GetAll(true);
-           
+            query = _filteringService.ApplyFilters<Article>(query,request.filters);
+
             query = await Filter(query,
                                  request.after,
                                  request.before,
@@ -26,7 +29,7 @@ public class ArticlesFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHand
                 a.Id,
                 a.AuthorId,
                 a.Title,
-                a.Author.Username,
+                a.Author.UserName,
                 a.CreatedAt
             ))
             .PaginateAsync(request.page, request.size);

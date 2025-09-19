@@ -1,6 +1,7 @@
 ﻿
 using Microsoft.AspNetCore.Builder;
 using GSTASK.Infrastructure.Presistence.Database;
+using Microsoft.AspNetCore.Identity;
 
 namespace GSTASK.Application;
 
@@ -11,60 +12,17 @@ public class SeedDataBase
         var services = app.ApplicationServices.CreateScope().ServiceProvider;
         var context = services.GetService<AppDbContext>()!;
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
+        var userManager = services.GetRequiredService<UserManager<User>>();
 
-        await SeedRoles(context,roleManager);
-        //await SeedAuthors(context);
-        //await SeedAdmins(context);
-        //await SeedArticles(context);
-        //await SeedComments(context);
+        await SeedRoles(roleManager);
+        await SeedAuthors(context, userManager, roleManager);
+        await SeedAdmins(context, userManager, roleManager);
+        await SeedArticles(context);
+        await SeedComments(context);
     }
 
   
-    public static async Task SeedAuthors(AppDbContext context)
-    {
-        if (!context.Users.Any())
-        {
-            var adminRole = await context.Roles.FirstOrDefaultAsync(r => r.NormalizedName.Equals(nameof(Roles.User).ToUpper()));
-            var adminRoleId = adminRole.Id;
-            var users = new List<Author>
-            {
-                     new Author (id :new Guid("98e4f969-cd17-4ab4-a04b-b4eba4cde36b"),
-                               email:"hamza@gmail.com",
-                               username:"Hamza Darouzi",
-                               gender:true,
-                               age : 23),
-                     new Author (id :new Guid("89e4f969-cd17-4ab4-a04b-b4eba4cde36b"),
-                               email:"dania@gmail.com",
-                               username:"Dania",
-                               gender:false,
-                               age : 25),
-                     new Author (id :new Guid("22e4f969-cd17-4ab4-a04b-b4eba4cde36b"),
-                               email:"aya@gmail.com",
-                               username:"Aya",
-                               gender:false,
-                               age : 24)
-
-            };
-            // User Roles
-            var identityUserRoles = new List<IdentityUserRole<Guid>>(){
-            new IdentityUserRole<Guid> {
-                RoleId = adminRoleId,
-                UserId = new Guid("98e4f969-cd17-4ab4-a04b-b4eba4cde36b")
-                },
-            new IdentityUserRole<Guid> {
-                RoleId = adminRoleId,
-                UserId = new Guid("89e4f969-cd17-4ab4-a04b-b4eba4cde36b")
-                },
-             new IdentityUserRole<Guid> {
-                RoleId = adminRoleId,
-                UserId = new Guid("22e4f969-cd17-4ab4-a04b-b4eba4cde36b")
-                }
-            };
-            await context.UserRoles.AddRangeAsync(identityUserRoles);
-            await context.Users.AddRangeAsync(users);
-            await context.SaveChangesAsync();
-        }
-    }
+    
     public static async Task SeedArticles(AppDbContext context)
     {
         if (!context.Article.Any())
@@ -118,65 +76,108 @@ public class SeedDataBase
             await context.SaveChangesAsync();
         }
     }
-    private static async Task SeedAdmins(AppDbContext context)
+
+    public static async Task SeedAuthors(AppDbContext context, UserManager<User> userManager,RoleManager<IdentityRole<Guid>> roleManager)
     {
-        if (!context.Admins.Any())
+        if (!await context.Users.AnyAsync(u => u is Author))
         {
-            var adminRole = await context.Roles.FirstOrDefaultAsync(r => r.NormalizedName.Equals(nameof(Roles.Admin).ToUpper()));
-            var adminRoleId = adminRole.Id;
-            // Seed Admins
-            var admins = new List<Admin>
+            var userRole = await roleManager.FindByNameAsync(Roles.User.ToString());
+
+            var authors = new List<Author>
             {
-                    new Admin {
-                              Id = new Guid("ffca1799-c358-4417-be51-d768b635d7dd"),
-                              UserName = "Hamza",
-                              Email = "darouzihamza@gmail.com" ,
-                              EmailConfirmed=true,
-                              PhoneNumber="963949877185",
-                              PhoneNumberConfirmed=true,
-                              PasswordHash="AQAAAAIAAYagAAAAENRUHVqoBj5AnzLSfFz2ffsA2odB87s7FsyED+bR519K/JHp+uA3B9K9Smiu1TKMlA==",
-                              CreatedAt= DateTime.UtcNow
-                    },
-                     new Admin {
-                              Id = new Guid("ffca1799-c358-4417-be51-d768b635d7ff"),
-                              UserName = "Admin",
-                              Email = "Admin@gmail.com" ,
-                              EmailConfirmed=true,
-                              PhoneNumber="963900000000",
-                              PhoneNumberConfirmed=true,
-                              PasswordHash="AQAAAAIAAYagAAAAEPm0dCSgVAGyjDlR94jCdH6VClQXB4Fyxx5nGTOpZwq9RIqijcEiG1kswx69Hb679g==",
-                              CreatedAt= DateTime.UtcNow
-                    }
-            };
-            // User Roles
-            var identityUserRoles = new List<IdentityUserRole<Guid>>(){
-            new IdentityUserRole<Guid> {
-                RoleId = adminRoleId,
-                UserId = new Guid("ffca1799-c358-4417-be51-d768b635d7dd")
+                new Author
+                {
+                    Id = new Guid("98e4f969-cd17-4ab4-a04b-b4eba4cde36b"),
+                    Email = "hamza@gmail.com",
+                    UserName = "HamzaDarouzi", 
+                    Gender = true,
+                    Age = 23,
+                    EmailConfirmed = true
                 },
-            new IdentityUserRole<Guid> {
-                RoleId = adminRoleId,
-                UserId = new Guid("ffca1799-c358-4417-be51-d768b635d7ff")
+                new Author
+                {
+                    Id = new Guid("89e4f969-cd17-4ab4-a04b-b4eba4cde36b"),
+                    Email = "dania@gmail.com",
+                    UserName = "Dania",
+                    Gender = false,
+                    Age = 25,
+                    EmailConfirmed = true
+                },
+                new Author
+                {
+                    Id = new Guid("22e4f969-cd17-4ab4-a04b-b4eba4cde36b"),
+                    Email = "aya@gmail.com",
+                    UserName = "Aya",
+                    Gender = false,
+                    Age = 24,
+                    EmailConfirmed = true
                 }
             };
-            await context.UserRoles.AddRangeAsync(identityUserRoles);
-            await context.Admins.AddRangeAsync(admins);
-            await context.SaveChangesAsync();
+
+            foreach (var author in authors)
+            {
+                // Create user with password
+                var result = await userManager.CreateAsync(author, "Password123!"); // Add a password
+                if (result.Succeeded)
+                {
+                    await userManager.AddToRoleAsync(author, Roles.User.ToString());
+                }
+            }
         }
     }
-    private static async Task SeedRoles(AppDbContext context, RoleManager<IdentityRole<Guid>> roleManager)
+
+    private static async Task SeedAdmins(AppDbContext context, UserManager<User> userManager, RoleManager<IdentityRole<Guid>> roleManager)
     {
-        if (roleManager.Roles.Any())
-            return;
-
-        var Roles = Enum.GetValues(typeof(Roles)).Cast<Roles>().Select(a => a.ToString());
-
-        foreach (var Role in Roles)
+        if (!await context.Users.AnyAsync(u => u is Admin))
         {
-            await roleManager.CreateAsync(
-                new IdentityRole<Guid> { Name = Role }
-            );
+            var adminRole = await roleManager.FindByNameAsync(Roles.Admin.ToString());
+
+            var admins = new List<Admin>
+            {
+                new Admin
+                {
+                    Id = new Guid("ffca1799-c358-4417-be51-d768b635d7dd"),
+                    UserName = "Hamza",
+                    Email = "darouzihamza@gmail.com",
+                    EmailConfirmed = true,
+                    PhoneNumber = "963949877185",
+                    PhoneNumberConfirmed = true,
+                    CreatedAt = DateTime.UtcNow
+                },
+                new Admin
+                {
+                    Id = new Guid("ffca1799-c358-4417-be51-d768b635d7ff"),
+                    UserName = "Admin",
+                    Email = "Admin@gmail.com",
+                    EmailConfirmed = true,
+                    PhoneNumber = "963900000000",
+                    PhoneNumberConfirmed = true,
+                    CreatedAt = DateTime.UtcNow
+                }
+            };
+
+            foreach (var admin in admins)
+            {
+                // Create admin with password
+                var result = await userManager.CreateAsync(admin, "AdminPassword123!");
+                if (result.Succeeded)
+                {
+                    await userManager.AddToRoleAsync(admin, Roles.Admin.ToString());
+                }
+            }
         }
-        await context.SaveChangesAsync();
+    }
+
+    private static async Task SeedRoles(RoleManager<IdentityRole<Guid>> roleManager)
+    {
+        var roles = Enum.GetValues(typeof(Roles)).Cast<Roles>();
+
+        foreach (var role in roles)
+        {
+            if (!await roleManager.RoleExistsAsync(role.ToString()))
+            {
+                await roleManager.CreateAsync(new IdentityRole<Guid> { Name = role.ToString() });
+            }
+        }
     }
 }

@@ -20,7 +20,6 @@ public class AuthController(IMediator mediator) : ControllerBase
     }
 
     [HttpPost("SignUp")]
-
     public async Task<IActionResult> SignUp([FromBody] UserSignUpRequest request)
     {
         var response = await _mediator.Send(request);

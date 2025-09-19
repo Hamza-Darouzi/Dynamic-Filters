@@ -23,7 +23,7 @@ public class CommentsFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHand
                                    .Select(a => new CommentsFilterDTO(
                                        a.Id,
                                        a.AuthorId,
-                                       a.Author.Username,
+                                       a.Author.UserName,
                                        a.Content,
                                        a.CreatedAt
                                    ))

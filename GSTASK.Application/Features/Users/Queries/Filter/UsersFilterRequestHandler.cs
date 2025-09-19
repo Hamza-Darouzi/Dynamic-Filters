@@ -1,10 +1,13 @@
 ﻿
 
+using GSTASK.Infrastructure.Services.Filter;
+
 namespace GSTASK.Application.Features.Users.Queries.Filter;
 
-public class UsersFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler<UsersFilterRequest, Result>
+public class UsersFilterRequestHandler(IUnitOfWork unitOfWork,IFilteringService filteringService) : IRequestHandler<UsersFilterRequest, Result>
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly IFilteringService _filteringService = filteringService;
 
     public async Task<Result> Handle(UsersFilterRequest request, CancellationToken cancellationToken)
     {
@@ -13,6 +16,7 @@ public class UsersFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler
 
             IQueryable<Author> query = _unitOfWork.Authors.GetAll(true);
 
+            query = _filteringService.ApplyFilters<Author>(query,request.filters);  
             query = await Filter(query,
                                  request.after,
                                  request.before,
@@ -21,7 +25,7 @@ public class UsersFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler
 
             var result = await query.OrderByDescending(c=>c.CreatedAt).Select(a => new UsersFilterDTO(
                 a.Id,
-                a.Username,
+                a.UserName,
                 a.Email,
                 a.Age,
                 a.Gender,
@@ -53,7 +57,7 @@ public class UsersFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler
         if (key is not null)
             query = query.Where(p => (p.Email.ToLower().Contains(key.ToLower()))
                                      ||
-                                    (p.Username.ToLower().Contains(key.ToLower()))
+                                    (p.UserName.ToLower().Contains(key.ToLower()))
                                 );
 
 

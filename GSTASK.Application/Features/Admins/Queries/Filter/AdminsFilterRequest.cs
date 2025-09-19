@@ -27,7 +27,7 @@ public class AdminsFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHandle
 
             var result = await query.OrderByDescending(c => c.CreatedAt).Select(a => new AdminsFilterDTO(
                 a.Id,
-                a.Username,
+                a.UserName,
                 a.Email,
                 a.CreatedAt
             ))
@@ -57,7 +57,7 @@ public class AdminsFilterRequestHandler(IUnitOfWork unitOfWork) : IRequestHandle
         if (key is not null)
             query = query.Where(p => (p.Email.ToLower().Contains(key.ToLower()))
                                      ||
-                                    (p.Username.ToLower().Contains(key.ToLower()))
+                                    (p.UserName.ToLower().Contains(key.ToLower()))
                                 );
 
 

@@ -17,7 +17,7 @@ public class Author : User
     {
         Id = id;
         Email = email;
-        Username = username;
+        UserName = username;
         Gender = gender;
         Age = age;
         CreatedAt = DateTime.UtcNow;
@@ -26,7 +26,7 @@ public class Author : User
     {
         Id = Guid.NewGuid();
         Email = email;
-        Username = username;
+        UserName = UserName;
         Gender = gender;
         Age = age;
         CreatedAt = DateTime.UtcNow;

@@ -4,7 +4,8 @@ namespace GSTASK.API.Controllers.Admin;
 
 [Route("api/admin/[controller]")]
 [ApiController]
-[Authorize(nameof(Roles.Admin))]
+[Authorize(Roles = nameof(Roles.Admin))]
+
 public class AuthorsController(IMediator mediator) : ControllerBase
 {
     private readonly IMediator _mediator = mediator;

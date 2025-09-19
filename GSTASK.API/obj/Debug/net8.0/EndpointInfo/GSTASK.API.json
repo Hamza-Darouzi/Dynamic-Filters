@@ -482,6 +482,37 @@
         }
       }
     },
+    "/api/public/Auth/SignUp": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSignUpRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSignUpRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserSignUpRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/public/Auth/ForgetPassword": {
       "post": {
         "tags": [
@@ -691,6 +722,23 @@
             }
           },
           {
+            "name": "filters.Logic",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/FilterLogic"
+            }
+          },
+          {
+            "name": "filters.Conditions",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/FilterCondition"
+              }
+            }
+          },
+          {
             "name": "key",
             "in": "query",
             "schema": {
@@ -736,37 +784,6 @@
             }
           }
         ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/user/Authors/Create": {
-      "post": {
-        "tags": [
-          "Authors"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UserSignUpRequest"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UserSignUpRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UserSignUpRequest"
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "description": "OK"
@@ -850,6 +867,23 @@
             }
           },
           {
+            "name": "filters.Logic",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/FilterLogic"
+            }
+          },
+          {
+            "name": "filters.Conditions",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/FilterCondition"
+              }
+            }
+          },
+          {
             "name": "key",
             "in": "query",
             "schema": {
@@ -922,6 +956,23 @@
             "schema": {
               "type": "string",
               "format": "date-time"
+            }
+          },
+          {
+            "name": "filters.Logic",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/FilterLogic"
+            }
+          },
+          {
+            "name": "filters.Conditions",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/FilterCondition"
+              }
             }
           },
           {
@@ -1459,6 +1510,43 @@
           }
         },
         "additionalProperties": false
+      },
+      "FilterCondition": {
+        "type": "object",
+        "properties": {
+          "columnName": {
+            "type": "string",
+            "nullable": true
+          },
+          "operator": {
+            "$ref": "#/components/schemas/FilterOperator"
+          },
+          "value": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FilterLogic": {
+        "enum": [
+          0,
+          1
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "FilterOperator": {
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "type": "integer",
+        "format": "int32"
       },
       "ForgetPasswordRequest": {
         "type": "object",

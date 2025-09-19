@@ -8,7 +8,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
     {
         builder.HasKey(u => u.Id);
 
-        builder.Property(u => u.Username).HasMaxLength(50);
+        builder.Property(u => u.UserName).HasMaxLength(50);
         builder.Property(u => u.Email).HasMaxLength(200);
 
       

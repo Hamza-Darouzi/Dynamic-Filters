@@ -1,16 +1,7 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\darou\\Desktop\\New folder\\gstask\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{3C854A9F-7FEB-4C7B-8CF8-6CCEB1C51D23}|GSTASK.API\\GSTASK.API.csproj|c:\\users\\darou\\desktop\\new folder\\gstask\\gstask.api\\controllers\\user\\authorscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3C854A9F-7FEB-4C7B-8CF8-6CCEB1C51D23}|GSTASK.API\\GSTASK.API.csproj|solutionrelative:gstask.api\\controllers\\user\\authorscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D214A688-8996-47F9-B993-9E6D6D7ED2FD}|GSTASK.Application\\GSTASK.Application.csproj|c:\\users\\darou\\desktop\\new folder\\gstask\\gstask.application\\seeddatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D214A688-8996-47F9-B993-9E6D6D7ED2FD}|GSTASK.Application\\GSTASK.Application.csproj|solutionrelative:gstask.application\\seeddatabase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    }
-  ],
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 1,
@@ -18,7 +9,7 @@
       "DocumentGroups": [
         {
           "DockedHeight": 247,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": -1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -27,32 +18,6 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "AuthorsController.cs",
-              "DocumentMoniker": "C:\\Users\\darou\\Desktop\\New folder\\gstask\\GSTASK.API\\Controllers\\User\\AuthorsController.cs",
-              "RelativeDocumentMoniker": "GSTASK.API\\Controllers\\User\\AuthorsController.cs",
-              "ToolTip": "C:\\Users\\darou\\Desktop\\New folder\\gstask\\GSTASK.API\\Controllers\\User\\AuthorsController.cs*",
-              "RelativeToolTip": "GSTASK.API\\Controllers\\User\\AuthorsController.cs*",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB0AAAADAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-18T12:02:50.274Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "SeedDataBase.cs",
-              "DocumentMoniker": "C:\\Users\\darou\\Desktop\\New folder\\gstask\\GSTASK.Application\\SeedDataBase.cs",
-              "RelativeDocumentMoniker": "GSTASK.Application\\SeedDataBase.cs",
-              "ToolTip": "C:\\Users\\darou\\Desktop\\New folder\\gstask\\GSTASK.Application\\SeedDataBase.cs",
-              "RelativeToolTip": "GSTASK.Application\\SeedDataBase.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-18T12:01:25.71Z",
-              "EditorCaption": ""
             }
           ]
         }

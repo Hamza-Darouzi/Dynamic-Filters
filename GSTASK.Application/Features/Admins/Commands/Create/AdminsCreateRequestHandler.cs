@@ -14,7 +14,7 @@ public class AdminsCreateRequestHandler(IUnitOfWork unitOfWork) : IRequestHandle
             var admin = new Admin
             {
                 Email = request.email.ToLower(),
-                Username = request.userName,
+                UserName = request.userName,
             };
                
             var result = await _unitOfWork.Users.AddWithRole(admin, Roles.Admin.ToString(), request.password);

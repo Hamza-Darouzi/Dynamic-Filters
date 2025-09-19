@@ -19,12 +19,12 @@ public class ArticlesGetRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler
                                                          a.Content,
                                                          a.CreatedAt,
                                                          a.AuthorId,
-                                                         a.Author.Username,
+                                                         a.Author.UserName,
                                                          a.Comments.Select(c => new ArticleCommentDTO(
                                                              c.Id,
                                                              c.Content,
                                                              c.Author.Id,
-                                                             c.Author.Username
+                                                             c.Author.UserName
                                                          )).ToList()
                                                      )).FirstOrDefaultAsync(cancellationToken);
             if (article is null)

@@ -14,7 +14,7 @@ public class UsersUpdateRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler
             if (user is null)
                 return new Result(false, Error.NullValue);
 
-            user.Username = request.username;
+            user.UserName = request.username;
             user.Age = request.age;
             user.Gender = request.gender;
 

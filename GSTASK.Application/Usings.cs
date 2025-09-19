@@ -11,6 +11,7 @@ global using GSTASK.Application.Features.Users.DTOs;
 global using GSTASK.Application.Features.Comments.DTOs;
 global using Microsoft.Extensions.DependencyInjection;
 
+global using GSTASK.Infrastructure.Services.Filter;
 
 global using GSTASK.Infrastructure.Repository.Users;
 global using GSTASK.Infrastructure.Services.Mail;

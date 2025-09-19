@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GSTASK.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6b0d1e041e5655dd39c476fa93779a8da746e893")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+71e099c4a09ca98941800faf5152fb335b715c4b")]
 [assembly: System.Reflection.AssemblyProductAttribute("GSTASK.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GSTASK.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

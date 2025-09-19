@@ -160,6 +160,16 @@
         "IsRequired": false
       },
       {
+        "Name": "filters.Logic",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "filters.Conditions",
+        "Type": "System.Collections.Generic.List\u00601[[GSTASK.Domain.Common.FilterCondition, GSTASK.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "IsRequired": false
+      },
+      {
         "Name": "key",
         "Type": "System.String",
         "IsRequired": false
@@ -473,6 +483,22 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "GSTASK.API.Controllers.Public.AuthController",
+    "Method": "SignUp",
+    "RelativePath": "api/public/Auth/SignUp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "GSTASK.Application.Features.Users.Commands.SignUp.UserSignUpRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "GSTASK.API.Controllers.Public.AuthorsController",
     "Method": "Filter",
     "RelativePath": "api/public/Authors/Filter",
@@ -488,6 +514,16 @@
       {
         "Name": "before",
         "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "filters.Logic",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "filters.Conditions",
+        "Type": "System.Collections.Generic.List\u00601[[GSTASK.Domain.Common.FilterCondition, GSTASK.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "IsRequired": false
       },
       {
@@ -636,22 +672,6 @@
   },
   {
     "ContainingType": "GSTASK.API.Controllers.User.AuthorsController",
-    "Method": "Create",
-    "RelativePath": "api/user/Authors/Create",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "request",
-        "Type": "GSTASK.Application.Features.Users.Commands.SignUp.UserSignUpRequest",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "GSTASK.API.Controllers.User.AuthorsController",
     "Method": "Delete",
     "RelativePath": "api/user/Authors/Delete",
     "HttpMethod": "DELETE",
@@ -682,6 +702,16 @@
       {
         "Name": "before",
         "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "filters.Logic",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "filters.Conditions",
+        "Type": "System.Collections.Generic.List\u00601[[GSTASK.Domain.Common.FilterCondition, GSTASK.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "IsRequired": false
       },
       {
