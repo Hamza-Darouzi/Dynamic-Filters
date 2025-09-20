@@ -7,6 +7,7 @@ public class Author : User
 {
     public bool Gender { get; set; }
     public int Age { get; set; }
+    public LanguagePropertyModel LanguageModel { get; set; } 
     public virtual ICollection<Comment> Comments { get; set; }
     public virtual ICollection<Article> Articles { get; set; }
     public Author()

@@ -9,5 +9,6 @@ public enum FilterOperator
     LessThan,
     LessThanOrEqual,
     GreaterThan,
-    GreaterThanOrEqual
+    GreaterThanOrEqual,
+    Contains
 }

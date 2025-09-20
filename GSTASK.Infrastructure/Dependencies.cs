@@ -1,6 +1,7 @@
 ﻿
 
 using GSTASK.Infrastructure.Services.Filter;
+using Microsoft.EntityFrameworkCore.Query;
 
 namespace GSTASK.Infrastructure;
 
@@ -20,11 +21,10 @@ public static class Dependencies
         services.AddTransient<IFilteringService, FilteringService>();
         services.AddSingleton<TokenValidationParameters>();
         services.AddTransient<TokenServices>();
-
         services.AddDbContext<AppDbContext>(o =>
         {
             o.UseLazyLoadingProxies();
-            o.UseNpgsql(configuration.GetConnectionString("Postgres"));
+            o.UseSqlServer(configuration.GetConnectionString("local"));
 
         })
         .AddIdentity<User, IdentityRole<Guid>>(options =>

@@ -17,14 +17,15 @@ public class UserSignUpRequestHandler(IUnitOfWork unitOfWork,IMailService mailSe
             if (emailExist)
                 return new Result(false, Error.EmailExist);
 
-        
+
             var author = new Author(
                 email: request.email,
                 username: request.username,
                 gender: request.gender,
                 age: request.age);
 
-          
+            author.LanguageModel = request.langProperty.ToModel();
+           
 
             var result = await _unitOfWork.Users.AddWithRole(author, Roles.User.ToString(), request.password);
             if (!result.Succeeded)

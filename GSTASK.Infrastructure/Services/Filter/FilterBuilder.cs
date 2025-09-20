@@ -13,19 +13,37 @@ public static class FilterBuilder
             var property = Expression.Property(parameter, filter.ColumnName);
             var propertyType = property.Type;
 
-            object typedValue = Convert.ChangeType(filter.Value, Nullable.GetUnderlyingType(propertyType) ?? propertyType);
-            var constant = Expression.Constant(typedValue, propertyType);
-
-            Expression comparison = filter.Operator switch
+         
+            Expression comparison;
+            if (propertyType == typeof(LanguagePropertyModel))
             {
-                FilterOperator.Equal => Expression.Equal(property, constant),
-                FilterOperator.NotEqual => Expression.NotEqual(property, constant),
-                FilterOperator.LessThan => Expression.LessThan(property, constant),
-                FilterOperator.LessThanOrEqual => Expression.LessThanOrEqual(property, constant),
-                FilterOperator.GreaterThan => Expression.GreaterThan(property, constant),
-                FilterOperator.GreaterThanOrEqual => Expression.GreaterThanOrEqual(property, constant),
-                _ => throw new NotSupportedException($"Operator {filter.Operator} is not supported")
-            };
+                var searchMethod = typeof(LanguagePropertyModelExtension).GetMethod("SearchLanguageProperty", new[] { typeof(string), typeof(string) });
+                var jsonProperty = Expression.Property(parameter, filter.ColumnName); 
+
+                //var toStringMethod = typeof(object).GetMethod("ToString");
+                //var jsonStringExpression = Expression.Call(jsonProperty, toStringMethod);
+
+                var searchTermConstant = Expression.Constant(filter.Value);
+                //comparison = Expression.Call(searchMethod, jsonStringExpression, searchTermConstant);
+                comparison = Expression.Call(searchMethod, jsonProperty, searchTermConstant);
+            }
+            else
+            {
+                object typedValue = Convert.ChangeType(filter.Value, Nullable.GetUnderlyingType(propertyType) ?? propertyType);
+                var constant = Expression.Constant(typedValue, propertyType);
+                comparison = filter.Operator switch
+                {
+                    FilterOperator.Equal => Expression.Equal(property, constant),
+                    FilterOperator.NotEqual => Expression.NotEqual(property, constant),
+                    FilterOperator.LessThan => Expression.LessThan(property, constant),
+                    FilterOperator.LessThanOrEqual => Expression.LessThanOrEqual(property, constant),
+                    FilterOperator.GreaterThan => Expression.GreaterThan(property, constant),
+                    FilterOperator.GreaterThanOrEqual => Expression.GreaterThanOrEqual(property, constant),
+                    FilterOperator.Contains => propertyType == typeof(string) ? Expression.Call(property, typeof(string).GetMethod("Contains", new[] { typeof(string) }), constant)
+                                                                              : throw new NotSupportedException($"Contains operator is only supported for string and LanguagePropertyModel types"),
+                    _ => throw new NotSupportedException($"Operator {filter.Operator} is not supported")
+                };
+            }
 
             finalExpression = finalExpression == null
                 ? comparison

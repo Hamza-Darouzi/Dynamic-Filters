@@ -1,6 +1,7 @@
 ﻿
 
-
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Query;
 
 namespace GSTASK.Infrastructure.Presistence.Database;
 
@@ -16,5 +17,12 @@ public class AppDbContext(DbContextOptions options) : IdentityDbContext<User, Id
         base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
 
+        var methodInfo = typeof(LanguagePropertyModelExtension)
+         .GetMethod(nameof(LanguagePropertyModelExtension.SearchLanguageProperty), new[] { typeof(string), typeof(string) });
+
+        modelBuilder.HasDbFunction(typeof(LanguagePropertyModelExtension)
+                     .GetMethod(nameof(LanguagePropertyModelExtension.SearchLanguageProperty),
+                                new[] { typeof(string), typeof(string) }))
+                      .HasName("SearchLanguageProperty");
     }
 }

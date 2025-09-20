@@ -23,7 +23,7 @@ public class UsersFilterRequestHandler(IUnitOfWork unitOfWork,IFilteringService 
                                  request.key,
                                  cancellationToken);
 
-            var result = await query.OrderByDescending(c=>c.CreatedAt).Select(a => new UsersFilterDTO(
+            var result = await query.Select(a => new UsersFilterDTO(
                 a.Id,
                 a.UserName,
                 a.Email,
@@ -48,7 +48,7 @@ public class UsersFilterRequestHandler(IUnitOfWork unitOfWork,IFilteringService 
                                 CancellationToken cancellationToken)
     {
 
-
+        
         if (before is not null)
             query = query.Where(p => p.CreatedAt.Date >= after);
         if (after is not null)

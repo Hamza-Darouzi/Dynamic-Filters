@@ -92,7 +92,8 @@ public class SeedDataBase
                     UserName = "HamzaDarouzi", 
                     Gender = true,
                     Age = 23,
-                    EmailConfirmed = true
+                    EmailConfirmed = true,
+                    LanguageModel = new()
                 },
                 new Author
                 {
@@ -101,7 +102,8 @@ public class SeedDataBase
                     UserName = "Dania",
                     Gender = false,
                     Age = 25,
-                    EmailConfirmed = true
+                    EmailConfirmed = true,
+                    LanguageModel = new()
                 },
                 new Author
                 {
@@ -110,9 +112,14 @@ public class SeedDataBase
                     UserName = "Aya",
                     Gender = false,
                     Age = 24,
-                    EmailConfirmed = true
+                    EmailConfirmed = true,
+                    LanguageModel = new()
                 }
             };
+            authors[0].LanguageModel.Add("en", "Car");
+            authors[0].LanguageModel.Add("ar", "سيارة");
+            authors[1].LanguageModel.Add("en", "Pilot");
+            authors[1].LanguageModel.Add("ar", "طيار");
 
             foreach (var author in authors)
             {

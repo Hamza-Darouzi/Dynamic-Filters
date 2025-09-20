@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GSTASK.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+71e099c4a09ca98941800faf5152fb335b715c4b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f462b31efbbfe88e198da056da79e4f0a229128e")]
 [assembly: System.Reflection.AssemblyProductAttribute("GSTASK.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GSTASK.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

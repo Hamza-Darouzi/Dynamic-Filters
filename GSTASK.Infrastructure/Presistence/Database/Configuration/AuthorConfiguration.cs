@@ -1,6 +1,7 @@
 ﻿
 
 
+
 namespace GSTASK.Infrastructure.Presistence.Database.Configuration;
 
 public class AuthorConfiguration : IEntityTypeConfiguration<Author>
@@ -14,14 +15,14 @@ public class AuthorConfiguration : IEntityTypeConfiguration<Author>
         builder.HasMany(u => u.Comments)
             .WithOne(c => c.Author)
             .HasForeignKey(c => c.AuthorId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.NoAction);
 
         builder.HasMany(u => u.Articles)
                 .WithOne(c => c.Author)
                 .HasForeignKey(c => c.AuthorId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-       
+        builder.Property(e => e.LanguageModel).JsonConverter();
 
         builder.ToTable(nameof(Author));
 

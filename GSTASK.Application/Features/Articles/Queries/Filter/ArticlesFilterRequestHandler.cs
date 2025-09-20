@@ -23,6 +23,7 @@ public class ArticlesFilterRequestHandler(IUnitOfWork unitOfWork,IFilteringServi
                                  request.userId, 
                                  request.key, 
                                  cancellationToken);
+
             query = Order(query, request.order);
 
             var result = await query.Select(a => new ArticlesFilterDTO(

@@ -44,6 +44,23 @@
             }
           },
           {
+            "name": "filters.Logic",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/FilterLogic"
+            }
+          },
+          {
+            "name": "filters.Conditions",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/FilterCondition"
+              }
+            }
+          },
+          {
             "name": "key",
             "in": "query",
             "schema": {
@@ -218,6 +235,23 @@
             }
           },
           {
+            "name": "filters.Logic",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/FilterLogic"
+            }
+          },
+          {
+            "name": "filters.Conditions",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/FilterCondition"
+              }
+            }
+          },
+          {
             "name": "key",
             "in": "query",
             "schema": {
@@ -305,6 +339,23 @@
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "filters.Logic",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/FilterLogic"
+            }
+          },
+          {
+            "name": "filters.Conditions",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/FilterCondition"
+              }
             }
           },
           {
@@ -1543,7 +1594,8 @@
           2,
           3,
           4,
-          5
+          5,
+          6
         ],
         "type": "integer",
         "format": "int32"
@@ -1643,6 +1695,13 @@
           "age": {
             "type": "integer",
             "format": "int32"
+          },
+          "langProperty": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
           },
           "password": {
             "type": "string",

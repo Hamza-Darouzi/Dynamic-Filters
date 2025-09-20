@@ -134,38 +134,46 @@ public static class Extensions
         return new string(Enumerable.Repeat(chars, length)
                                     .Select(s => s[random.Next(s.Length)]).ToArray());
     }
-    public static double CalculateDistanceByLatLong(double lat1, double lon1, double lat2, double lon2)
+
+    public static LanguagePropertyDto ToDto(this LanguagePropertyModel languagePropertyModel)
     {
-        var R = 6371; // Radius of the Earth in km
-        var dLat = (lat2 - lat1) * (Math.PI / 180);
-        var dLon = (lon2 - lon1) * (Math.PI / 180);
-        var a =
-            Math.Sin(dLat / 2) * Math.Sin(dLat / 2) +
-            Math.Cos(lat1 * (Math.PI / 180)) * Math.Cos(lat2 * (Math.PI / 180)) *
-            Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
-        var c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
-        var distance = R * c; // Distance in km
-        return distance;
+        if (languagePropertyModel == null)
+            return new LanguagePropertyDto();
+
+        var languagePropertyDto = new LanguagePropertyDto();
+        foreach (var (key, value) in languagePropertyModel)
+            languagePropertyDto.Add(key, value);
+        return languagePropertyDto;
     }
-    public static (double minLat, double maxLat, double minLon, double maxLon) CalculateBoundingBox(double lat, double lon, double radiusKm)
+
+    public static LanguagePropertyModel ToModel(this LanguagePropertyDto languagePropertyDto)
     {
-        const double earthRadius = 6371; // Earth radius in kilometers
-        // Convert to radians
-        var latRad = lat * (Math.PI / 180);
-        var lonRad = lon * (Math.PI / 180);
-        // Angular distance in radians
-        var angularDistance = radiusKm / earthRadius;
-        var minLat = latRad - angularDistance;
-        var maxLat = latRad + angularDistance;
-        // Calculate longitude boundaries
-        var minLon = lonRad - angularDistance / Math.Cos(latRad);
-        var maxLon = lonRad + angularDistance / Math.Cos(latRad);
-        // Convert back to degrees
-        return (
-            minLat * (180 / Math.PI),
-            maxLat * (180 / Math.PI),
-            minLon * (180 / Math.PI),
-            maxLon * (180 / Math.PI)
-        );
+        if (languagePropertyDto == null)
+            return new LanguagePropertyModel();
+
+        var languagePropertyModel = new LanguagePropertyModel();
+        foreach (var (key, value) in languagePropertyDto)
+            languagePropertyModel.Create(key, value);
+        return languagePropertyModel;
+    }
+    public static string ToDto(this LanguagePropertyModel languagePropertyModel, string acceptLanguage)
+    {
+        if (!string.IsNullOrEmpty(acceptLanguage) && languagePropertyModel.TryGetValue(acceptLanguage, out var value))
+        {
+            return value;
+        }
+
+        var fallbackLanguages = new[] { "en", "ar" };
+
+        foreach (var lang in fallbackLanguages)
+        {
+            if (languagePropertyModel.TryGetValue(lang, out var fallbackValue))
+            {
+                return fallbackValue;
+            }
+        }
+
+        return languagePropertyModel.Values.FirstOrDefault();
+
     }
 }

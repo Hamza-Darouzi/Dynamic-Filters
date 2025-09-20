@@ -55,6 +55,16 @@
         "IsRequired": false
       },
       {
+        "Name": "filters.Logic",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "filters.Conditions",
+        "Type": "System.Collections.Generic.List\u00601[[GSTASK.Domain.Common.FilterCondition, GSTASK.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "IsRequired": false
+      },
+      {
         "Name": "key",
         "Type": "System.String",
         "IsRequired": false
@@ -329,6 +339,16 @@
       {
         "Name": "userId",
         "Type": "System.Nullable\u00601[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "filters.Logic",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "filters.Conditions",
+        "Type": "System.Collections.Generic.List\u00601[[GSTASK.Domain.Common.FilterCondition, GSTASK.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "IsRequired": false
       },
       {
@@ -613,6 +633,16 @@
       {
         "Name": "userId",
         "Type": "System.Nullable\u00601[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "filters.Logic",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "filters.Conditions",
+        "Type": "System.Collections.Generic.List\u00601[[GSTASK.Domain.Common.FilterCondition, GSTASK.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "IsRequired": false
       },
       {

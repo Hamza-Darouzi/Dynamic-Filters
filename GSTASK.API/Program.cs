@@ -23,6 +23,6 @@ app.Use(
         await next.Invoke();
     }
 );
-await SeedDataBase.Seed(app);
+//await SeedDataBase.Seed(app);
 app.Run();
 

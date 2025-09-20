@@ -21,7 +21,7 @@ global using Microsoft.IdentityModel.Tokens;
 global using GSTASK.Application.Options;
 global using MailKit.Security;
 global using MimeKit;
-
+global using GSTASK.Domain.Base.Language;
 global using GSTASK.Infrastructure.Repository.Users;
 global using GSTASK.Infrastructure.Services.JWT;
 global using GSTASK.Domain.Enums;
